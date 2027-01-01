@@ -8,3 +8,4 @@ node_modules/
 dist/
 *.sqlite*
 .pytest_cache/
+PROJECT_STATUS.md
