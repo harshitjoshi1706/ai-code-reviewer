@@ -1,0 +1,10 @@
+reviews.db
+reviews.db-*
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+dist/
+*.sqlite*
+.pytest_cache/

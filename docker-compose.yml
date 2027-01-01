@@ -1,0 +1,20 @@
+services:
+  reviewer:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - review-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: "sqlite:////data/studio.sqlite"
+      REVIEW_DB: "/data/reviews.db"
+      OLLAMA_DOCKER_HOST: "1"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5-coder:3b}"
+      ORIGINS: "${ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+    restart: unless-stopped
+volumes:
+  review-data:

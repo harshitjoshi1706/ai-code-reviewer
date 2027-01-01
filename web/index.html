@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg class="logo" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6745eb" stroke="none"/><path d="m12 12-6 6 6 6m12-12 6 6-6 6m-4-15-4 18" stroke="white" stroke-width="2.4"/></svg>Review Studio</div>
+<span class="local"><i></i>Local workspace</span>
+<button id="past"><svg><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>History</button>
+</nav></header>
+<main>
+<div class="heading">
+<h1 id="title">New review</h1>
+<div class="actions">
+<button id="new" hidden>New review</button>
+<button id="standardsBtn"><svg><path d="M3 7h8m4 0h6M3 17h4m4 0h10"/><circle cx="13" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>Team standards</button>
+<button id="submit" class="primary" disabled><svg><path d="m10 4 2.5 7.5L20 14l-7.5 2.5L10 24l-2.5-7.5L0 14l7.5-2.5ZM19 1v7m-3.5-3.5h7"/></svg><span>Run review</span><kbd>⌘ ↵</kbd></button>
+</div></div>
+<div id="status" role="status"></div>
+<div class="layout">
+<section class="panel">
+<div class="bar"><h2><svg><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Source code</h2>
+<div class="actions"><select id="language" aria-label="Language"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="java">Java</option><option value="other">Other</option></select>
+<button id="import"><svg><path d="M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6"/></svg>Import</button>
+<input type="file" id="file" hidden>
+</div></div>
+<div class="editor">
+<div id="numbers" aria-hidden="true"></div>
+<pre id="highlight" aria-hidden="true"></pre>
+<textarea id="code" aria-label="Source code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste code or import a file…" disabled></textarea>
+</div>
+<footer class="metrics"><span id="position"></span><span id="count"></span><button id="clear">Clear</button></footer>
+</section>
+<section class="panel feedback">
+<div class="bar"><h2><svg><path d="M9 5h12M9 12h12M9 19h12M2 5l1 1 2-3m-3 9 1 1 2-3m-3 9 1 1 2-3"/></svg>Findings <small id="total">0</small></h2><select id="filter" aria-label="Filter by status" hidden><option value="">All statuses</option><option>Open</option><option>Resolved</option><option>Dismissed</option></select></div>
+<div id="empty">
+<svg class="art" viewBox="0 0 210 154" aria-hidden="true">
+<ellipse cx="103" cy="77" rx="82" ry="66" fill="#f5f3ff" stroke="none"/>
+<g stroke="#b5a4fc" stroke-width="2"><path d="M22 38h10m-5-5v10M170 25h14m-7-7v14M39 115h8m-4-4v8"/><circle cx="186" cy="91" r="2"/><circle cx="51" cy="18" r="2"/></g>
+<g transform="rotate(-9 100 75)"><rect x="58" y="26" width="84" height="102" rx="10" fill="#dcd5ff" stroke="#aa96fa"/><rect x="65" y="21" width="84" height="102" rx="10" fill="white" stroke="#8971ed" stroke-width="2"/>
+<path d="M79 40h26M79 53h11m8 0h34M79 66h36M79 79h16m-16 13h35M79 105h15" stroke="#c1b4fc" stroke-width="5"/></g>
+<path d="m151 100 25 26" stroke="#5332c6" stroke-width="13"/><path d="m151 98 25 26" stroke="#815df7" stroke-width="9"/>
+<circle cx="131" cy="79" r="32" fill="#f6f4ff" stroke="#6c48e9" stroke-width="6"/>
+<path d="m123 72-7 7 7 7m16-14 7 7-7 7m-5-18-6 22" stroke="#7046ec" stroke-width="3"/>
+</svg>
+<h3>Ready to review</h3>
+<p>Run a review to check your code for bugs, security risks, and quality issues.</p>
+<button id="demo" disabled><svg><path d="M6 4v16l13-8Z"/></svg>Try sample review</button>
+</div>
+<div id="result" hidden></div>
+<footer><svg><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local Ollama <span id="model"></span></footer>
+</section>
+</div>
+<p class="note">Reviews are saved locally in SQLite. Avoid sharing secrets. Verify AI suggestions before applying them.</p>
+</main>
+<dialog id="drawer"><form method="dialog"><h2>Review history</h2><button>Close</button></form><div id="history"></div></dialog>
+<dialog id="rules"><form method="dialog"><h2>Team standards</h2><p>Optional guidelines for local AI reviews. Saved with the submitted code.</p><textarea id="standards" maxlength="500" aria-label="Team standards" placeholder="Example: Require type hints on public functions."></textarea><button value="cancel">Cancel</button> <button class="primary" value="apply">Apply</button></form></dialog>
+</body></html>
